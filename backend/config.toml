@@ -1,0 +1,51 @@
+# AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
+# WattWatch backend configuration.
+# Every value can be overridden with an environment variable, for example
+# WATTWATCH__SERVER__BIND=0.0.0.0:9000 (double underscore between sections).
+
+[server]
+bind = "0.0.0.0:8080"
+# Enables POST /api/v1/dev/scenario (switch the replay scenario for demos).
+dev_mode = true
+# WebSocket: snapshot interval and first-message auth timeout.
+ws_snapshot_ms = 1000
+ws_auth_timeout_ms = 5000
+# Browser origins allowed to call the API (Expo web dev server). "*" allows any.
+cors_origins = ["http://localhost:8081", "http://127.0.0.1:8081"]
+
+[source]
+# "json" replays fixtures; "pi" reads the PiHat and SHT45 (needs --features hw).
+kind = "json"
+scenario = "typical-day"
+fixtures_dir = "../fixtures"
+tick_ms = 1000
+speed = 1.0
+# The live status turns "stale" when no reading arrives for this long.
+stale_after_ms = 5000
+
+[database]
+# SQLite file (relative to the working directory), created on first start.
+path = "data/wattwatch.db"
+# Readings are written in batches this often (seconds).
+flush_every_s = 10
+# Raw 10-second readings are kept this many days; hourly and daily rollups stay.
+retention_days = 35
+
+[tariff]
+# Defaults until an admin changes them in the app. "octopus" fetches public
+# rates (no key needed); "manual" uses the rates below.
+mode = "octopus"
+product_code = "VAR-22-11-01"     # Flexible Octopus
+region = "A"                      # Eastern England
+manual_unit_rate_p = 24.5         # pence per kWh including VAT
+manual_standing_charge_p = 46.0   # pence per day including VAT
+octopus_base_url = "https://api.octopus.energy/v1"
+refresh_hours = 6
+timeout_s = 5
+
+[carbon]
+# UK Carbon Intensity API (no key; data CC BY 4.0). Postcode is the outward
+# part only (for example "MK40") for regional data; empty means national.
+base_url = "https://api.carbonintensity.org.uk"
+postcode = ""
+timeout_s = 5

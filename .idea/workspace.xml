@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-db added" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/runtimebits/WebstormProjects/WattWatch" value="3LmLlTP8nUCGVyC8JzHCU2AmJQw" />
+    </persistenceIdMap>
+  </component>
+  <component name="Git.Settings">
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--follow-tags" />
+        <option name="title" value="Current Branch" />
+      </GitPushTagMode>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RemusTita&quot;
+  }
+}</component>
+  <component name="GitToolBoxStore">
+    <option name="recentBranches">
+      <RecentBranches>
+        <option name="branchesForRepo">
+          <list>
+            <RecentBranchesForRepo>
+              <option name="branches">
+                <list>
+                  <RecentBranch>
+                    <option name="branchName" value="main" />
+                    <option name="lastUsedInstant" value="1794080835" />
+                  </RecentBranch>
+                </list>
+              </option>
+              <option name="repositoryRootUrl" value="file://$PROJECT_DIR$" />
+            </RecentBranchesForRepo>
+          </list>
+        </option>
+      </RecentBranches>
+    </option>
+  </component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RemusTita/WattWatch.git&quot;,
+    &quot;accountId&quot;: &quot;911a5749-98ea-496a-a78b-f1a35987c057&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.2116863281341377" />
+      <entry key="MS500" value="1.741840501385828" />
+      <entry key="S2" value="2.7216031815959925" />
+      <entry key="S5" value="5.288320211862777" />
+      <entry key="S10" value="7.66367022166825" />
+      <entry key="S30" value="10.27183287173647" />
+      <entry key="S60" value="11.399212409133085" />
+      <entry key="M2" value="12.78565392075383" />
+      <entry key="M5" value="14.684716501433257" />
+      <entry key="M10" value="15.722403311586241" />
+      <entry key="M15" value="16.187742587974768" />
+      <entry key="M30" value="16.893638254376746" />
+      <entry key="H1" value="17.60419861067046" />
+      <entry key="H2" value="18.332752418357693" />
+      <entry key="H4" value="18.968277450904825" />
+      <entry key="D1" value="19.78795247470883" />
+      <entry key="W1" value="19.968496192326423" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.167596768772401" />
+      <entry key="MS500" value="1.7277930856028185" />
+      <entry key="S2" value="2.7161254958396834" />
+      <entry key="S5" value="5.283848046163928" />
+      <entry key="S10" value="7.6602823902895025" />
+      <entry key="S30" value="10.270262622690074" />
+      <entry key="S60" value="11.398331559867048" />
+      <entry key="M2" value="12.785154714686575" />
+      <entry key="M5" value="14.684484117816764" />
+      <entry key="M10" value="15.722277102049183" />
+      <entry key="M15" value="16.187653986670348" />
+      <entry key="M30" value="16.89358784200408" />
+      <entry key="H1" value="17.604168178349656" />
+      <entry key="H2" value="18.332733742235565" />
+      <entry key="H4" value="18.968266442705392" />
+      <entry key="D1" value="19.787950263525964" />
+      <entry key="W1" value="19.968495864369434" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LmLlM9feFN12MfwpENhySij946" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="false" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Git.Working.Tree.Tab.closed.by.user": "closed",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "master",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/home/runtimebits/WebstormProjects/WattWatch",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
+    "ts.external.directory.path": "/home/runtimebits/.local/share/JetBrains/Toolbox/apps/webstorm/plugins/javascript-plugin/jsLanguageServicesImpl/external"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10968.77" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="" />
+      <created>1794054447576</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794054447576</updated>
+      <workItem from="1794054448452" duration="21855000" />
+      <workItem from="1794078217222" duration="53000" />
+      <workItem from="1794078283433" duration="1250000" />
+      <workItem from="1794079580855" duration="1584000" />
+      <workItem from="1794081172383" duration="61000" />
+    </task>
+    <task id="LOCAL-00001" summary="changed the output of the sensor">
+      <option name="closed" value="true" />
+      <created>1794077379263</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794077379263</updated>
+    </task>
+    <task id="LOCAL-00002" summary="idea settings">
+      <option name="closed" value="true" />
+      <created>1794078388121</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1794078388122</updated>
+    </task>
+    <task id="LOCAL-00003" summary="first innit">
+      <option name="closed" value="true" />
+      <created>1794078794789</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1794078794789</updated>
+    </task>
+    <task id="LOCAL-00004" summary="removing debs from debug">
+      <option name="closed" value="true" />
+      <created>1794079098386</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1794079098386</updated>
+    </task>
+    <task id="LOCAL-00005" summary="fixed the compiled version">
+      <option name="closed" value="true" />
+      <created>1794079521357</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1794079521357</updated>
+    </task>
+    <task id="LOCAL-00006" summary="-app compiled in release version">
+      <option name="closed" value="true" />
+      <created>1794080407804</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1794080407804</updated>
+    </task>
+    <task id="LOCAL-00007" summary="-db deleted">
+      <option name="closed" value="true" />
+      <created>1794080546397</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1794080546397</updated>
+    </task>
+    <task id="LOCAL-00008" summary="-db deleted">
+      <option name="closed" value="true" />
+      <created>1794080646014</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1794080646014</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.toml" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="User">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="*" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Use a mid-month date in the seed length test" />
+    <MESSAGE value="Fix the seed length test example" />
+    <MESSAGE value="Fix the seed length test example" />
+    <MESSAGE value="changed the output of the sensor" />
+    <MESSAGE value="Seed a month of demo history by default" />
+    <MESSAGE value="Seed a month of demo history by default" />
+    <MESSAGE value="Hide the data source from system status" />
+    <MESSAGE value="Hide the data source from system status" />
+    <MESSAGE value="Keep every active alert on the dashboard and move acknowledged ones out of Active now" />
+    <MESSAGE value="Keep every active alert on the dashboard and move acknowledged ones out of Active now" />
+    <MESSAGE value="Document the status endpoint in the API contract" />
+    <MESSAGE value="Document the status endpoint in the API contract" />
+    <MESSAGE value="Add environment screen" />
+    <MESSAGE value="Add environment screen" />
+    <MESSAGE value="Add alert rules" />
+    <MESSAGE value="Add alert rules" />
+    <MESSAGE value="Add Octopus tariff client" />
+    <MESSAGE value="Add Octopus tariff client" />
+    <MESSAGE value="idea settings" />
+    <MESSAGE value="first innit" />
+    <MESSAGE value="removing debs from debug" />
+    <MESSAGE value="fixed the compiled version" />
+    <MESSAGE value="-first commit" />
+    <MESSAGE value="-app compiled in release version" />
+    <MESSAGE value="-db deleted" />
+    <option name="LAST_COMMIT_MESSAGE" value="-db deleted" />
+  </component>
+</project>
