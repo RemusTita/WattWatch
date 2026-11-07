@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-db added">
-      <change beforePath="$PROJECT_DIR$/backend/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main.rs" afterDir="false" />
-    </list>
+    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-added docker and starting seed" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -65,23 +63,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2116863281341377" />
-      <entry key="MS500" value="1.741840501385828" />
-      <entry key="S2" value="2.7216031815959925" />
-      <entry key="S5" value="5.288320211862777" />
-      <entry key="S10" value="7.66367022166825" />
-      <entry key="S30" value="10.27183287173647" />
-      <entry key="S60" value="11.399212409133085" />
-      <entry key="M2" value="12.78565392075383" />
-      <entry key="M5" value="14.684716501433257" />
-      <entry key="M10" value="15.722403311586241" />
-      <entry key="M15" value="16.187742587974768" />
-      <entry key="M30" value="16.893638254376746" />
-      <entry key="H1" value="17.60419861067046" />
-      <entry key="H2" value="18.332752418357693" />
-      <entry key="H4" value="18.968277450904825" />
-      <entry key="D1" value="19.78795247470883" />
-      <entry key="W1" value="19.968496192326423" />
+      <entry key="MS100" value="1.0053912307504491" />
+      <entry key="MS500" value="1.473988460382196" />
+      <entry key="S2" value="3.0476112801955004" />
+      <entry key="S5" value="4.39486238945219" />
+      <entry key="S10" value="5.6349900481083" />
+      <entry key="S30" value="11.029178577105306" />
+      <entry key="S60" value="15.543605779744711" />
+      <entry key="M2" value="19.599915478838945" />
+      <entry key="M5" value="23.689974242386157" />
+      <entry key="M10" value="25.645921973548536" />
+      <entry key="M15" value="26.447826693133365" />
+      <entry key="M30" value="27.508174741230007" />
+      <entry key="H1" value="28.404409416865875" />
+      <entry key="H2" value="29.229443360796" />
+      <entry key="H4" value="29.91517041533293" />
+      <entry key="D1" value="30.77879281560193" />
+      <entry key="W1" value="30.967178009975804" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -103,23 +101,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.167596768772401" />
-      <entry key="MS500" value="1.7277930856028185" />
-      <entry key="S2" value="2.7161254958396834" />
-      <entry key="S5" value="5.283848046163928" />
-      <entry key="S10" value="7.6602823902895025" />
-      <entry key="S30" value="10.270262622690074" />
-      <entry key="S60" value="11.398331559867048" />
-      <entry key="M2" value="12.785154714686575" />
-      <entry key="M5" value="14.684484117816764" />
-      <entry key="M10" value="15.722277102049183" />
-      <entry key="M15" value="16.187653986670348" />
-      <entry key="M30" value="16.89358784200408" />
-      <entry key="H1" value="17.604168178349656" />
-      <entry key="H2" value="18.332733742235565" />
-      <entry key="H4" value="18.968266442705392" />
-      <entry key="D1" value="19.787950263525964" />
-      <entry key="W1" value="19.968495864369434" />
+      <entry key="MS100" value="0.34666674019172056" />
+      <entry key="MS500" value="1.2388368361878745" />
+      <entry key="S2" value="2.905563825876861" />
+      <entry key="S5" value="4.307842393463407" />
+      <entry key="S10" value="5.582684189647825" />
+      <entry key="S30" value="11.007836227193627" />
+      <entry key="S60" value="15.531928173232071" />
+      <entry key="M2" value="19.593709004414" />
+      <entry key="M5" value="23.687368092139817" />
+      <entry key="M10" value="25.644591531552937" />
+      <entry key="M15" value="26.44693122607433" />
+      <entry key="M30" value="27.50771883429117" />
+      <entry key="H1" value="28.404175708436245" />
+      <entry key="H2" value="29.229322905932975" />
+      <entry key="H4" value="29.915108478560324" />
+      <entry key="D1" value="30.778782109986814" />
+      <entry key="W1" value="30.967176468353518" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -188,7 +186,7 @@
       <workItem from="1794078217222" duration="53000" />
       <workItem from="1794078283433" duration="1250000" />
       <workItem from="1794079580855" duration="1584000" />
-      <workItem from="1794081172383" duration="600000" />
+      <workItem from="1794081172383" duration="992000" />
     </task>
     <task id="LOCAL-00001" summary="changed the output of the sensor">
       <option name="closed" value="true" />
@@ -254,7 +252,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794080646014</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="-added docker and starting seed">
+      <option name="closed" value="true" />
+      <created>1794081837485</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1794081837485</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -290,7 +296,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Use a mid-month date in the seed length test" />
     <MESSAGE value="Fix the seed length test example" />
     <MESSAGE value="Fix the seed length test example" />
     <MESSAGE value="changed the output of the sensor" />
@@ -315,6 +320,7 @@
     <MESSAGE value="-first commit" />
     <MESSAGE value="-app compiled in release version" />
     <MESSAGE value="-db deleted" />
-    <option name="LAST_COMMIT_MESSAGE" value="-db deleted" />
+    <MESSAGE value="-added docker and starting seed" />
+    <option name="LAST_COMMIT_MESSAGE" value="-added docker and starting seed" />
   </component>
 </project>
