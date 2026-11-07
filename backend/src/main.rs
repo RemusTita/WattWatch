@@ -45,6 +45,10 @@ enum Command {
         username: String,
         #[arg(long, value_parser = ["admin", "viewer"], default_value = "viewer")]
         role: String,
+        /// Do nothing (and succeed) when the username is already taken, so
+        /// start-up scripts such as the Docker entrypoint can run it every time.
+        #[arg(long)]
+        skip_existing: bool,
     },
     /// Fill the past N days with demo history from the typical-day fixture
     /// (existing readings are kept) and rebuild the rollups.
@@ -78,7 +82,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match cli.command.unwrap_or(Command::Serve) {
         Command::Serve => serve(config).await,
-        Command::CreateUser { username, role } => create_user(&config, &username, &role).await,
+        Command::CreateUser {
+            username,
+            role,
+            skip_existing,
+        } => create_user(&config, &username, &role, skip_existing).await,
         Command::SeedHistory { days, months } => {
             let days = seed_days(days, months, chrono::Utc::now());
             let db = storage::connect(&config.database.path).await?;
@@ -161,7 +169,18 @@ async fn create_user(
     config: &Config,
     username: &str,
     role: &str,
+    skip_existing: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    let username = username.trim();
+    let db = storage::connect(&config.database.path).await?;
+    if skip_existing
+        && storage::users::find_by_username(&db, username)
+            .await?
+            .is_some()
+    {
+        println!("user {username} already exists, skipped");
+        return Ok(());
+    }
     let role = if role == "admin" {
         Role::Admin
     } else {
@@ -178,9 +197,8 @@ async fn create_user(
         }
     };
     password::validate(&pw)?;
-    let db = storage::connect(&config.database.path).await?;
     let hash = password::hash(&pw).map_err(|e| e.to_string())?;
-    let id = storage::users::create(&db, username.trim(), &hash, role).await?;
+    let id = storage::users::create(&db, username, &hash, role).await?;
     println!("created user {username} (id {id})");
     Ok(())
 }
