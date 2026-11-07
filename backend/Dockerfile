@@ -33,6 +33,9 @@ ENV WATTWATCH__SOURCE__FIXTURES_DIR=/app/fixtures \
     SEED_MONTHS=12
 
 USER wattwatch
+# The server shuts down cleanly on Ctrl+C (SIGINT); Docker's default SIGTERM
+# would be ignored and the container killed after 10 seconds.
+STOPSIGNAL SIGINT
 VOLUME ["/app/data"]
 EXPOSE 8080
 ENTRYPOINT ["entrypoint.sh"]

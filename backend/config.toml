@@ -10,8 +10,10 @@ dev_mode = true
 # WebSocket: snapshot interval and first-message auth timeout.
 ws_snapshot_ms = 1000
 ws_auth_timeout_ms = 5000
-# Browser origins allowed to call the API (Expo web dev server). "*" allows any.
-cors_origins = ["http://localhost:8081", "http://127.0.0.1:8081"]
+# Browser origins allowed to call the API. "*" allows any, so the web app also
+# works when opened by IP (http://192.168.x.x:8081) from another device. Safe
+# because sign-in uses bearer tokens, not cookies.
+cors_origins = ["*"]
 
 [source]
 # "json" replays fixtures; "pi" reads the PiHat and SHT45 (needs --features hw).

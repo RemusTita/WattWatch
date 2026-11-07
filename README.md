@@ -43,6 +43,12 @@ start seeds it again. To change the admin account or how many months are
 seeded, edit `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `SEED_MONTHS` in
 `docker-compose.yml` (`SEED_MONTHS: 0` turns seeding off).
 
+**On a phone with Expo Go:** put this computer's Wi-Fi address in `.env`
+(`HOST_IP=192.168.0.40`; find it with `hostname -I`). Then run
+`docker compose up` (`.env` turns on the `mobile` profile) and scan the QR code that appears in the log.
+You can also see the code with `docker compose logs expo`. The phone must
+be on the same Wi-Fi, and ports 8080 and 8082 must be open in the firewall.
+
 ## Running without Docker
 
 You need Rust (1.85 or newer) and Node.js 20 or newer.

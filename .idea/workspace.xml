@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-added docker and starting seed" />
+    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-updating README.md">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/services/config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/services/config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/config.toml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/config.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/data/wattwatch.db-shm" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/wattwatch.db-shm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/data/wattwatch.db-wal" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/wattwatch.db-wal" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -63,61 +72,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0053912307504491" />
-      <entry key="MS500" value="1.473988460382196" />
-      <entry key="S2" value="3.0476112801955004" />
-      <entry key="S5" value="4.39486238945219" />
-      <entry key="S10" value="5.6349900481083" />
-      <entry key="S30" value="11.029178577105306" />
-      <entry key="S60" value="15.543605779744711" />
-      <entry key="M2" value="19.599915478838945" />
-      <entry key="M5" value="23.689974242386157" />
-      <entry key="M10" value="25.645921973548536" />
-      <entry key="M15" value="26.447826693133365" />
-      <entry key="M30" value="27.508174741230007" />
-      <entry key="H1" value="28.404409416865875" />
-      <entry key="H2" value="29.229443360796" />
-      <entry key="H4" value="29.91517041533293" />
-      <entry key="D1" value="30.77879281560193" />
-      <entry key="W1" value="30.967178009975804" />
+      <entry key="MS100" value="1.6774741975879195" />
+      <entry key="MS500" value="3.1920009907022036" />
+      <entry key="S2" value="3.771273366005554" />
+      <entry key="S5" value="3.906124544887643" />
+      <entry key="S10" value="3.9526547843906727" />
+      <entry key="S30" value="3.9841267588446585" />
+      <entry key="S60" value="3.99205188169052" />
+      <entry key="M2" value="3.996023091191554" />
+      <entry key="M5" value="4.0043880198237005" />
+      <entry key="M10" value="4.421233977625825" />
+      <entry key="M15" value="5.776948061251577" />
+      <entry key="M30" value="11.590008515506659" />
+      <entry key="H1" value="19.89152738370556" />
+      <entry key="H2" value="27.264504187110838" />
+      <entry key="H4" value="32.375499530843285" />
+      <entry key="D1" value="37.75978743532246" />
+      <entry key="W1" value="38.81893075801347" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="S5" value="1.2214228903501593E-198" />
+      <entry key="S10" value="1.1051800262175202E-99" />
+      <entry key="S30" value="1.0338979537492238E-33" />
+      <entry key="S60" value="3.215428359875591E-17" />
+      <entry key="M2" value="5.670474724285076E-9" />
+      <entry key="M5" value="5.028607833509764E-4" />
+      <entry key="M10" value="0.022424557595434887" />
+      <entry key="M15" value="0.07952113849774535" />
+      <entry key="M30" value="0.2819949263688007" />
+      <entry key="H1" value="0.5310319447724408" />
+      <entry key="H2" value="0.7287193868509615" />
+      <entry key="H4" value="0.8536506234115693" />
+      <entry key="D1" value="0.973972497398011" />
+      <entry key="W1" value="0.9962396290413884" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.34666674019172056" />
-      <entry key="MS500" value="1.2388368361878745" />
-      <entry key="S2" value="2.905563825876861" />
-      <entry key="S5" value="4.307842393463407" />
-      <entry key="S10" value="5.582684189647825" />
-      <entry key="S30" value="11.007836227193627" />
-      <entry key="S60" value="15.531928173232071" />
-      <entry key="M2" value="19.593709004414" />
-      <entry key="M5" value="23.687368092139817" />
-      <entry key="M10" value="25.644591531552937" />
-      <entry key="M15" value="26.44693122607433" />
-      <entry key="M30" value="27.50771883429117" />
-      <entry key="H1" value="28.404175708436245" />
-      <entry key="H2" value="29.229322905932975" />
-      <entry key="H4" value="29.915108478560324" />
-      <entry key="D1" value="30.778782109986814" />
-      <entry key="W1" value="30.967176468353518" />
+      <entry key="MS100" value="1.6147379877935186" />
+      <entry key="MS500" value="3.1621723521117664" />
+      <entry key="S2" value="3.761971411937637" />
+      <entry key="S5" value="3.902227710781526" />
+      <entry key="S10" value="3.95067582363621" />
+      <entry key="S30" value="3.983460202790347" />
+      <entry key="S60" value="3.991717733574653" />
+      <entry key="M2" value="3.9958558046380137" />
+      <entry key="M5" value="4.004820190591424" />
+      <entry key="M10" value="4.44353448013497" />
+      <entry key="M15" value="5.856224042763359" />
+      <entry key="M30" value="11.871577561033092" />
+      <entry key="H1" value="20.42215076787954" />
+      <entry key="H2" value="27.992938125980597" />
+      <entry key="H4" value="33.228980634385124" />
+      <entry key="D1" value="38.73372716876479" />
+      <entry key="W1" value="39.81516558306416" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -165,7 +174,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
-    "ts.external.directory.path": "/home/runtimebits/.local/share/JetBrains/Toolbox/apps/webstorm/plugins/javascript-plugin/jsLanguageServicesImpl/external"
+    "ts.external.directory.path": "/home/runtimebits/WebstormProjects/WattWatch/app/node_modules/typescript/lib"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -186,7 +195,7 @@
       <workItem from="1794078217222" duration="53000" />
       <workItem from="1794078283433" duration="1250000" />
       <workItem from="1794079580855" duration="1584000" />
-      <workItem from="1794081172383" duration="992000" />
+      <workItem from="1794081172383" duration="5167000" />
     </task>
     <task id="LOCAL-00001" summary="changed the output of the sensor">
       <option name="closed" value="true" />
@@ -260,7 +269,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794081837485</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="-updating README.md">
+      <option name="closed" value="true" />
+      <created>1794082303792</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1794082303792</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -297,7 +314,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Fix the seed length test example" />
-    <MESSAGE value="Fix the seed length test example" />
     <MESSAGE value="changed the output of the sensor" />
     <MESSAGE value="Seed a month of demo history by default" />
     <MESSAGE value="Seed a month of demo history by default" />
@@ -321,6 +337,7 @@
     <MESSAGE value="-app compiled in release version" />
     <MESSAGE value="-db deleted" />
     <MESSAGE value="-added docker and starting seed" />
-    <option name="LAST_COMMIT_MESSAGE" value="-added docker and starting seed" />
+    <MESSAGE value="-updating README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="-updating README.md" />
   </component>
 </project>

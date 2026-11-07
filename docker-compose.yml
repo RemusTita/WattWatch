@@ -28,5 +28,43 @@ services:
       - backend
     restart: unless-stopped
 
+  # Expo dev server for Expo Go on a phone. Starts with the "mobile" profile,
+  # which .env turns on (COMPOSE_PROFILES=mobile) for a plain `docker compose up`.
+  # The QR code appears in the log (or: sudo docker compose logs expo).
+  # HOST_IP (in .env) must be this computer's Wi-Fi address: inside the
+  # container Expo cannot see it, and the QR code and the app's backend
+  # address (HOST_IP:8080) are both built from it.
+  expo:
+    profiles: ["mobile"]
+    image: node:24-slim
+    working_dir: /app
+    # The app folder is mounted, so code edits reload on the phone. Running as
+    # your user keeps the files Expo writes (.expo/, node_modules) owned by you.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./app:/app
+      # Your Expo CLI login (~/.expo, from `npx expo login` on this computer).
+      # Expo Go on iOS only opens projects when the CLI is signed in to the
+      # same account as the phone. Set EXPO_HOME_DIR in .env; sudo changes
+      # $HOME, so it must be a full path.
+      - ${EXPO_HOME_DIR:-./app/.expo}:/expo-home
+    environment:
+      REACT_NATIVE_PACKAGER_HOSTNAME: ${HOST_IP:-}
+      __UNSAFE_EXPO_HOME_DIRECTORY: /expo-home
+      EXPO_NO_TELEMETRY: 1
+    command: >
+      sh -c 'if [ -z "$$REACT_NATIVE_PACKAGER_HOSTNAME" ]; then
+               echo "Set HOST_IP in .env to this computer'"'"'s Wi-Fi IP (hostname -I)"; exit 1;
+             fi;
+             [ -d node_modules ] || npm ci;
+             exec npx expo start --port 8082'
+    ports:
+      - "8082:8082"
+    # A terminal, so Expo prints the QR code.
+    tty: true
+    stdin_open: true
+    depends_on:
+      - backend
+
 volumes:
   wattwatch-data:
