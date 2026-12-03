@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! UK Carbon Intensity API (no key), from the National Energy System
 //! Operator. Data licensed CC BY 4.0, terms <https://terms.carbonintensity.org.uk>.
 //! Documentation: <https://carbon-intensity.github.io/api-definitions/>.

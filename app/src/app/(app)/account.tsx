@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Account and password: who is signed in, change password, sign out.
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';

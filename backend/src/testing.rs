@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Helpers for the unit tests (compiled only for tests).
 
 use std::sync::Arc;

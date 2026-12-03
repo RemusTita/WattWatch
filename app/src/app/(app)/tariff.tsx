@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Tariff and costs (design: "Tariff"): the Octopus plan, rates, how today is
 // costed, when the rates were fetched (with Refresh) and, for admins, the
 // plan and region picker.

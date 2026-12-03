@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 import { StatusLine } from './ui';
 import type { ServerCheck } from '@/services/useServerCheck';
 

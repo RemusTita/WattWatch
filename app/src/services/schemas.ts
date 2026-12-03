@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // zod schemas for every backend response (the /api/v1 contract). Responses are
 // validated at the boundary, so a contract mismatch fails loudly in one place.
 import { z } from 'zod';

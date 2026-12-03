@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! The live snapshot (section 4.2), shared by `GET /live` and the WebSocket.
 
 use std::time::Duration;

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Registration code helpers, matching the backend's normalisation
 // (backend/src/auth/invites.rs): case, dashes, spaces and the WW prefix are ignored.
 

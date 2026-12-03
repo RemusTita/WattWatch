@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Grid carbon (design: "Carbon"): intensity now with a 24-hour chart, the
 // household's estimated CO2, the cleanest hours and the CC BY 4.0 attribution.
 import { useMutation, useQueryClient } from '@tanstack/react-query';

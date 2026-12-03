@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Cost engine. Cost = sum over half-hour slots of (kWh in the slot x unit
 //! rate valid at the start of the slot) + the standing charge for each local
 //! day. Flat tariffs, mid-day price changes and half-hourly Agile prices are

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Replays a fixture file. Wall-clock time is mapped onto the scenario (looping
 //! at the end) and every reading is stamped with the *current* time, so the
 //! stored history is consistent with real time.

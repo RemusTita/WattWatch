@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // HTTP client for the WattWatch backend. Adds the bearer token, validates every
 // response with zod, and reports a 401 so the app can sign the user out.
 import type { z } from 'zod';

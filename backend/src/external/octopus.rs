@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Octopus Energy public tariff API (no authentication).
 //! Documentation: <https://developer.octopus.energy/rest/guides/endpoints>
 //! and the API reference at <https://developer.octopus.energy/rest/reference>.

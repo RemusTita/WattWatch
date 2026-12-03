@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Derived environment values.
 
 /// Dew point in °C from temperature (°C) and relative humidity (%), using the

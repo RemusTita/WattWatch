@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! The alert engine: a consumer of the reading broadcast that runs one state
 //! machine per rule and publishes [`AlertEvent`]s on its own broadcast
 //! channel. It does no I/O itself; its consumers do:

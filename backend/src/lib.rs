@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! WattWatch backend library. The binary in `main.rs` is a thin CLI over it.
 
 pub mod acquisition;

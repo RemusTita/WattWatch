@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Power (design: "Power"): range toggle, power chart with now/average/peak,
 // and a current chart. There is no voltage chart: the device does not
 // measure voltage.

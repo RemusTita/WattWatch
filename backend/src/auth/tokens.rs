@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Opaque session tokens: 256 random bits from the thread-local CSPRNG
 //! (`rand::rng()`, ChaCha12 seeded by the OS), sent as URL-safe base64. Only
 //! the SHA-256 hash is stored.

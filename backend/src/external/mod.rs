@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Clients for the external web services. Both are called only by the
 //! backend, never by the app; results are normalised, cached in SQLite and
 //! served through WattWatch's own API, so the app works offline.

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Development endpoints, only active when `server.dev_mode = true`.
 
 use axum::Json;

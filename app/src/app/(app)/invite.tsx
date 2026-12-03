@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Invite someone (design: "Invite"): role and expiry, the new code shown once
 // with Copy, and open invites with Revoke. Admins only.
 import { useMutation, useQueryClient } from '@tanstack/react-query';

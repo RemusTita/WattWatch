@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Fixture generator (`wattwatch gen-fixtures`). Builds the fake-data
 //! scenarios from simple load models and a seeded random number generator, so
 //! every run writes byte-identical files that can be reviewed in Git.

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! `sessions` table. Only the SHA-256 hash of a token is stored, so a copy of
 //! the database file contains no usable token.
 

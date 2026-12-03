@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Core data types shared by the data sources, the API and the storage layer.
 //! Every value carries its unit in the field name (section 4 of the plan).
 

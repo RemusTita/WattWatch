@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // On/off switch drawn like the design (amber track, dark knob).
 import { Pressable, View } from 'react-native';
 

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Registration codes: `WW-XXXX-XXXX-XXXX-XXXX`, 16 Crockford base32
 //! characters (80 random bits). Codes are normalised before hashing, so
 //! lower case, spaces and the easily confused I, L and O are accepted.

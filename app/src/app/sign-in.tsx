@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Sign in (design: "Main").
 import { Link } from 'expo-router';
 import { useState } from 'react';

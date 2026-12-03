@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Dashboard (design: "Dashboard"): power headline with a 5-minute sparkline,
 // live tiles and today's energy and cost.
 import { Link, useRouter } from 'expo-router';

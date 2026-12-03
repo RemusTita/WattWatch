@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Small JSON values by key (settings and cache metadata).
 
 use serde::Serialize;

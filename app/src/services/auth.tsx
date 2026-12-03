@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Session state for the whole app. The token lives in a ref (sent as
 // `Authorization: Bearer` on every request) and, if "keep me signed in" is
 // ticked, in secure storage. Any 401 from a protected route clears it and

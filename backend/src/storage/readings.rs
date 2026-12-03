@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Reading history. The recorder task is another consumer of the reading
 //! broadcast: it folds readings into 10-second buckets and writes them in
 //! batches, so the acquisition loop never waits for the database.

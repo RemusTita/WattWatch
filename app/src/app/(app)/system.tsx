@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // System status: the health of each part of the backend. Where the readings
 // come from (demo data or the Pi) is not shown in the app.
 import { StyleSheet, Text, View } from 'react-native';

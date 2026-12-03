@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Authentication: password hashing, opaque session tokens, roles and the
 //! extractor that turns `Authorization: Bearer <token>` into an [`AuthUser`].
 
@@ -117,6 +116,8 @@ impl FromRequestParts<AppState> for RequireAdmin {
 /// returns its plaintext (to print once). Only the hash is stored.
 pub async fn ensure_setup_code(db: &Db) -> Result<Option<String>, sqlx::Error> {
     if storage::users::count(db).await? > 0 {
+        // Clean up a code left from before the first account was created.
+        storage::invites::delete_setup_codes(db).await?;
         return Ok(None);
     }
     let (shown, normalised) = invites::generate_code();

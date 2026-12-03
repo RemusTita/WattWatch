@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! `wattwatch seed-history --days N`: fills the past N days (and today up to
 //! now) with demo history from the typical-day fixture, so charts and the
 //! energy screens have something to show. Each day gets a seeded scale factor

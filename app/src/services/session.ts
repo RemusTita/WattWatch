@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // The app has one session at a time, so the token, the server address and the
 // API client are module-level singletons. React state in AuthProvider mirrors
 // them for rendering; the API client reads the live values on every request.

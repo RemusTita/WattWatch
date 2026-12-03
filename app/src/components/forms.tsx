@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Pieces shared by the sign-in, register and password forms.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 

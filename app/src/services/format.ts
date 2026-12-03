@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Number and time formatting used across the screens (en-GB style).
 
 /** 3120 -> "3,120" (no Intl dependency, so it behaves the same on every engine). */

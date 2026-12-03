@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Grid carbon intensity: refreshed every 30 minutes from the Carbon
 //! Intensity API and cached in SQLite. Startup never waits for the network.
 //! Failures keep the cached data, marked stale, and retry with backoff.

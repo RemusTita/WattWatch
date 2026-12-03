@@ -1,4 +1,3 @@
-# AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 # WattWatch backend image. Build from the repository root (the fixtures folder
 # sits next to backend/):  docker build -f backend/Dockerfile -t wattwatch-backend .
 

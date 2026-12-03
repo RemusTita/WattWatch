@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Hourly and daily rollups of the 10-second readings, so long ranges (week,
 //! month, year) stay fast after raw readings are deleted. Days follow
 //! Europe/London: London's offsets are whole hours, so UTC hours fit exactly

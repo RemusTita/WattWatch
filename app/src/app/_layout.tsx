@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Root layout: fonts, React Query, the auth provider and the route guard.
 // Signed-out users can only reach sign-in and register; a 401 anywhere flips
 // the guard and returns the user to sign-in (Expo Router protected routes,

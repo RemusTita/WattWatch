@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Alert rules (design: "AlertSettings"): per rule on/off, threshold and
 // duration steppers and the clear level. Only admins can save.
 import { useMutation, useQueryClient } from '@tanstack/react-query';

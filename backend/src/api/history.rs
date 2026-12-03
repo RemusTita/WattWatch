@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! `GET /history`: time series at 10 s, 1 min, 15 min, 1 h or 1 day.
 //! Energy per bucket is the sum of the stored 10-second energies, which were
 //! integrated over the real time between readings.

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Pings /health (and /auth/status) for the connection line on the sign-in and
 // register screens, debounced while the server address is typed.
 import { useEffect, useState } from 'react';

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Energy and cost (design: "Energy"): period toggle, bar chart, cost split,
 // comparison with the previous period, projected month and CO2 row.
 import { useRouter } from 'expo-router';

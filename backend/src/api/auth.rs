@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! `/auth/*` routes: sign in, sign out, current user and password change.
 
 use axum::Json;
@@ -72,10 +71,27 @@ pub async fn login(
     headers: HeaderMap,
     Json(req): Json<LoginRequest>,
 ) -> AppResult<Json<SessionResponse>> {
+    // Per address first, before the username is looked at: one address
+    // cannot get round the limit by changing the username every request.
+    state
+        .login_ip_limiter
+        .check(&ip)
+        .map_err(AppError::rate_limited)?;
+    // No account can have a longer username or password, so these fail
+    // without a hash and never become (large) rate-limit keys.
     let username = req.username.trim().to_lowercase();
+    if username.chars().count() > MAX_USERNAME_LEN
+        || req.password.chars().count() > password::MAX_LEN
+    {
+        return Err(AppError::invalid_credentials());
+    }
     state
         .login_limiter
         .check(&format!("{ip}|{username}"))
+        .map_err(AppError::rate_limited)?;
+    state
+        .login_account_limiter
+        .check(&username)
         .map_err(AppError::rate_limited)?;
 
     let user = storage::users::find_by_username(&state.db, &username)
@@ -218,9 +234,12 @@ pub struct RegisterRequest {
     pub password: String,
 }
 
+/// The longest username [`validate_username`] accepts.
+pub const MAX_USERNAME_LEN: usize = 32;
+
 /// Usernames: 3 to 32 letters, digits, `.`, `_` or `-`.
 pub fn validate_username(username: &str) -> Result<(), String> {
-    let ok_len = (3..=32).contains(&username.chars().count());
+    let ok_len = (3..=MAX_USERNAME_LEN).contains(&username.chars().count());
     let ok_chars = username
         .chars()
         .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'));

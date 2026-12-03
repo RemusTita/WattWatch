@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Minimal line chart for the dashboard (hand-built SVG, works on native and web).
 import { useState } from 'react';
 import { View } from 'react-native';

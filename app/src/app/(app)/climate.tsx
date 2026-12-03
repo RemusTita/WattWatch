@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Environment (design: "Environment"): temperature and humidity over 24 hours
 // or 7 days, low and high, dew point and sensor status.
 import { useState } from 'react';

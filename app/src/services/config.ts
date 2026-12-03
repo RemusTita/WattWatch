@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Backend address handling. The user can type "wattwatch.local", "192.168.1.20:8080"
 // or a full URL; everything is normalised to "http://host:port".
 

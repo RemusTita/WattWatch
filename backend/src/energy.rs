@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Energy integration. Power is integrated over the *real* elapsed time
 //! between readings (not an assumed tick), and the daily total resets at
 //! midnight Europe/London.

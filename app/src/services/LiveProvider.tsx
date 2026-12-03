@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Keeps one WebSocket open while signed in and shares the latest snapshot,
 // the connection state and a 5-minute power buffer (for the sparkline).
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';

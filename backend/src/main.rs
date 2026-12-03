@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! WattWatch command line: `serve` runs the backend, `create-user` adds an
 //! account (development fallback), `gen-fixtures` writes the fake data.
 
@@ -172,6 +171,8 @@ async fn create_user(
     skip_existing: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let username = username.trim();
+    // Same rule as the Register screen; sign-in refuses longer names.
+    wattwatch::api::auth::validate_username(username)?;
     let db = storage::connect(&config.database.path).await?;
     if skip_existing
         && storage::users::find_by_username(&db, username)
@@ -200,6 +201,10 @@ async fn create_user(
     let hash = password::hash(&pw).map_err(|e| e.to_string())?;
     let id = storage::users::create(&db, username, &hash, role).await?;
     println!("created user {username} (id {id})");
+    // A setup code printed by an earlier `serve` is no longer needed.
+    if storage::invites::delete_setup_codes(&db).await? > 0 {
+        println!("removed the unused setup code");
+    }
     Ok(())
 }
 

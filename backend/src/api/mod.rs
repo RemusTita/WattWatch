@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! HTTP routes. Everything lives under the versioned `/api/v1` prefix.
 
 use std::convert::Infallible;

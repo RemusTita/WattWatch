@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Stroke icons drawn with react-native-svg, using the paths from the design preview.
 import Svg, { Path } from 'react-native-svg';
 

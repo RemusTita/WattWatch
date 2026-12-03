@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! SQLite storage through `sqlx`. Queries are plain runtime queries, so the
 //! project builds without a database present.
 

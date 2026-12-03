@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Rounded bar chart with values above the bars, styled after the design's
 // "Energy per day" chart. The last bar (now) is highlighted.
 import { useState } from 'react';

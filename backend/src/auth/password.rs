@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Password rules and Argon2id hashing with the `argon2` crate defaults
 //! (m = 19 MiB, t = 2, p = 1, the OWASP Password Storage Cheat Sheet minimum).
 //! Usage follows the crate documentation: <https://docs.rs/argon2>.
@@ -8,6 +7,7 @@ use std::sync::LazyLock;
 use argon2::password_hash::SaltString;
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
 use rand::RngCore;
+use tokio::sync::Semaphore;
 
 pub const MIN_LEN: usize = 12;
 pub const MAX_LEN: usize = 128;
@@ -49,20 +49,39 @@ pub fn verify(password: &str, phc: &str) -> bool {
 static DUMMY_HASH: LazyLock<String> =
     LazyLock::new(|| hash("dummy password for timing").expect("argon2 hashing works"));
 
+/// At most this many hashes run at once. Each Argon2 call takes about
+/// 19 MiB and a CPU core, so without a cap a burst of sign-in requests
+/// could fill the blocking thread pool (512 threads, about 10 GB).
+/// Further requests wait their turn.
+const MAX_CONCURRENT_HASHES: usize = 4;
+static HASH_SLOTS: Semaphore = Semaphore::const_new(MAX_CONCURRENT_HASHES);
+
 /// Hashing is CPU-heavy, so it runs off the async worker threads.
 pub async fn hash_async(password: String) -> Result<String, String> {
-    tokio::task::spawn_blocking(move || hash(&password).map_err(|e| e.to_string()))
-        .await
-        .map_err(|e| e.to_string())?
+    let slot = HASH_SLOTS.acquire().await.map_err(|e| e.to_string())?;
+    // The permit moves into the task, so it is held until the hash is done
+    // even if the request is dropped (the blocking task cannot be cancelled).
+    tokio::task::spawn_blocking(move || {
+        let _slot = slot;
+        hash(&password).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 /// Verifies against `phc`, or against a dummy hash when there is no user.
 pub async fn verify_async(password: String, phc: Option<String>) -> bool {
-    tokio::task::spawn_blocking(move || match phc {
-        Some(phc) => verify(&password, &phc),
-        None => {
-            let _ = verify(&password, &DUMMY_HASH);
-            false
+    let Ok(slot) = HASH_SLOTS.acquire().await else {
+        return false;
+    };
+    tokio::task::spawn_blocking(move || {
+        let _slot = slot;
+        match phc {
+            Some(phc) => verify(&password, &phc),
+            None => {
+                let _ = verify(&password, &DUMMY_HASH);
+                false
+            }
         }
     })
     .await

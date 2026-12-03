@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // − value + control with 44 px targets, as in the design's alert rules.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 

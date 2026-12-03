@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Hand-built SVG line/area chart (react-native-svg), styled after the design's
 // power chart: dashed grid lines, mono axis labels, a dot at the latest value.
 import { useState } from 'react';

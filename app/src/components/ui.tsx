@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Small building blocks shared by every screen, styled after the design preview.
 import type { ReactNode } from 'react';
 import {

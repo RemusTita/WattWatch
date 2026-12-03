@@ -4,15 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-updating README.md">
+    <list default="true" id="34f256af-de96-462f-83a9-76c00b8b579c" name="Changes" comment="-fix the expo go connection">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/services/config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/services/config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/config.toml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/config.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/data/wattwatch.db-shm" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/wattwatch.db-shm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/data/wattwatch.db-wal" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/wattwatch.db-wal" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/acquisition.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/acquisition.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/alerts/rules.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/alerts/rules.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/api/auth.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/api/auth.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/api/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/api/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/api/ws.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/api/ws.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/auth/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/auth/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/auth/password.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/auth/password.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/auth/rate_limit.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/auth/rate_limit.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/energy.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/energy.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/error.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/error.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/source/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/source/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/state.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/state.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/storage/invites.rs" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/storage/invites.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,61 +79,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6774741975879195" />
-      <entry key="MS500" value="3.1920009907022036" />
-      <entry key="S2" value="3.771273366005554" />
-      <entry key="S5" value="3.906124544887643" />
-      <entry key="S10" value="3.9526547843906727" />
-      <entry key="S30" value="3.9841267588446585" />
-      <entry key="S60" value="3.99205188169052" />
-      <entry key="M2" value="3.996023091191554" />
-      <entry key="M5" value="4.0043880198237005" />
-      <entry key="M10" value="4.421233977625825" />
-      <entry key="M15" value="5.776948061251577" />
-      <entry key="M30" value="11.590008515506659" />
-      <entry key="H1" value="19.89152738370556" />
-      <entry key="H2" value="27.264504187110838" />
-      <entry key="H4" value="32.375499530843285" />
-      <entry key="D1" value="37.75978743532246" />
-      <entry key="W1" value="38.81893075801347" />
+      <entry key="MS100" value="1.0000073683326465" />
+      <entry key="MS500" value="1.1590563230430362" />
+      <entry key="S2" value="2.273690664185108" />
+      <entry key="S5" value="4.196296272587243" />
+      <entry key="S10" value="6.505326097301945" />
+      <entry key="S30" value="9.975909585253907" />
+      <entry key="S60" value="11.337089810542654" />
+      <entry key="M2" value="12.126415457759009" />
+      <entry key="M5" value="12.66742176952166" />
+      <entry key="M10" value="13.374484391699491" />
+      <entry key="M15" value="14.821980162193974" />
+      <entry key="M30" value="21.732971752882094" />
+      <entry key="H1" value="35.34811678256977" />
+      <entry key="H2" value="51.4507661867678" />
+      <entry key="H4" value="64.69643256983024" />
+      <entry key="D1" value="80.22635650469198" />
+      <entry key="W1" value="83.4449011639822" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.2214228903501593E-198" />
-      <entry key="S10" value="1.1051800262175202E-99" />
-      <entry key="S30" value="1.0338979537492238E-33" />
-      <entry key="S60" value="3.215428359875591E-17" />
-      <entry key="M2" value="5.670474724285076E-9" />
-      <entry key="M5" value="5.028607833509764E-4" />
-      <entry key="M10" value="0.022424557595434887" />
-      <entry key="M15" value="0.07952113849774535" />
-      <entry key="M30" value="0.2819949263688007" />
-      <entry key="H1" value="0.5310319447724408" />
-      <entry key="H2" value="0.7287193868509615" />
-      <entry key="H4" value="0.8536506234115693" />
-      <entry key="D1" value="0.973972497398011" />
-      <entry key="W1" value="0.9962396290413884" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="7.378543705669883E-254" />
+      <entry key="S30" value="4.194274834611122E-85" />
+      <entry key="S60" value="6.476322131125907E-43" />
+      <entry key="M2" value="8.0475599600909445E-22" />
+      <entry key="M5" value="3.649771608317757E-9" />
+      <entry key="M10" value="6.0413339655391966E-5" />
+      <entry key="M15" value="0.0015396496094264034" />
+      <entry key="M30" value="0.03923836909743324" />
+      <entry key="H1" value="0.19808677163665733" />
+      <entry key="H2" value="0.44506940092153846" />
+      <entry key="H4" value="0.6671352193682613" />
+      <entry key="D1" value="0.9347647169483863" />
+      <entry key="W1" value="0.9904090860243676" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6147379877935186" />
-      <entry key="MS500" value="3.1621723521117664" />
-      <entry key="S2" value="3.761971411937637" />
-      <entry key="S5" value="3.902227710781526" />
-      <entry key="S10" value="3.95067582363621" />
-      <entry key="S30" value="3.983460202790347" />
-      <entry key="S60" value="3.991717733574653" />
-      <entry key="M2" value="3.9958558046380137" />
-      <entry key="M5" value="4.004820190591424" />
-      <entry key="M10" value="4.44353448013497" />
-      <entry key="M15" value="5.856224042763359" />
-      <entry key="M30" value="11.871577561033092" />
-      <entry key="H1" value="20.42215076787954" />
-      <entry key="H2" value="27.992938125980597" />
-      <entry key="H4" value="33.228980634385124" />
-      <entry key="D1" value="38.73372716876479" />
-      <entry key="W1" value="39.81516558306416" />
+      <entry key="MS100" value="0.0016839921074017674" />
+      <entry key="MS500" value="0.43641024126629674" />
+      <entry key="S2" value="1.9968983594022038" />
+      <entry key="S5" value="4.071238810171096" />
+      <entry key="S10" value="6.438697222944458" />
+      <entry key="S30" value="9.952302488585353" />
+      <entry key="S60" value="11.32505749710832" />
+      <entry key="M2" value="12.120336534476907" />
+      <entry key="M5" value="12.664973716828559" />
+      <entry key="M10" value="13.373294406513475" />
+      <entry key="M15" value="14.822617596862589" />
+      <entry key="M30" value="21.77153615619753" />
+      <entry key="H1" value="35.54561132195023" />
+      <entry key="H2" value="51.89538083015449" />
+      <entry key="H4" value="65.36327453887444" />
+      <entry key="D1" value="81.16105952731438" />
+      <entry key="W1" value="84.43530105926173" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -162,10 +169,10 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "master",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "/home/runtimebits/WebstormProjects/WattWatch",
     "node.js.detected.package.eslint": "true",
@@ -180,7 +187,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10968.77" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
       </set>
     </attachedChunks>
   </component>
@@ -195,7 +202,12 @@
       <workItem from="1794078217222" duration="53000" />
       <workItem from="1794078283433" duration="1250000" />
       <workItem from="1794079580855" duration="1584000" />
-      <workItem from="1794081172383" duration="5167000" />
+      <workItem from="1794081172383" duration="7105000" />
+      <workItem from="1794434883867" duration="66000" />
+      <workItem from="1794434965358" duration="18000" />
+      <workItem from="1795980593246" duration="3049000" />
+      <workItem from="1795983922385" duration="4807000" />
+      <workItem from="1796330573311" duration="318000" />
     </task>
     <task id="LOCAL-00001" summary="changed the output of the sensor">
       <option name="closed" value="true" />
@@ -277,7 +289,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794082303792</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="-fix the expo go connection">
+      <option name="closed" value="true" />
+      <created>1794086461218</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1794086461218</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -313,7 +333,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix the seed length test example" />
     <MESSAGE value="changed the output of the sensor" />
     <MESSAGE value="Seed a month of demo history by default" />
     <MESSAGE value="Seed a month of demo history by default" />
@@ -338,6 +357,53 @@
     <MESSAGE value="-db deleted" />
     <MESSAGE value="-added docker and starting seed" />
     <MESSAGE value="-updating README.md" />
-    <option name="LAST_COMMIT_MESSAGE" value="-updating README.md" />
+    <MESSAGE value="-fix the expo go connection" />
+    <option name="LAST_COMMIT_MESSAGE" value="-fix the expo go connection" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/state.rs</url>
+          <line>80</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/source/mod.rs</url>
+          <line>30</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/acquisition.rs</url>
+          <line>106</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/alerts/rules.rs</url>
+          <line>178</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/alerts/rules.rs</url>
+          <line>124</line>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/api/mod.rs</url>
+          <line>30</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/auth/password.rs</url>
+          <line>45</line>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="dap-breakpoint">
+          <url>file://$PROJECT_DIR$/backend/src/api/ws.rs</url>
+          <line>144</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

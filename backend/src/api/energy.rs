@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Energy per day (`GET /energy/daily`).
 
 use axum::Json;

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Create an account with a setup or invite code (design: "Register").
 import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';

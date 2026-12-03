@@ -1,9 +1,9 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! In-memory sliding-window rate limiter (a single home server needs nothing
-//! shared). Each key may make `max` attempts per `window`.
+//! shared). Each key may make `max` attempts per `window`. Also a counter
+//! of open connections ([`ConnectionLimiter`]).
 
 use std::collections::{HashMap, VecDeque};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 pub struct RateLimiter {
@@ -50,9 +50,72 @@ impl RateLimiter {
     }
 }
 
+/// Counts open long-lived connections (WebSockets): at most `max_total`
+/// at once, and at most `max_per_key` from one key (IP address). A slot is
+/// held by the returned [`ConnectionSlot`] and freed when it is dropped.
+pub struct ConnectionLimiter {
+    max_total: usize,
+    max_per_key: usize,
+    open: Mutex<HashMap<String, usize>>,
+}
+
+impl ConnectionLimiter {
+    pub fn new(max_total: usize, max_per_key: usize) -> Self {
+        Self {
+            max_total,
+            max_per_key,
+            open: Mutex::new(HashMap::new()),
+        }
+    }
+
+    /// A slot for `key`, or `None` when the key or the server is full.
+    pub fn try_acquire(self: &Arc<Self>, key: &str) -> Option<ConnectionSlot> {
+        let mut open = self.open.lock().unwrap_or_else(|e| e.into_inner());
+        let total: usize = open.values().sum();
+        let mine = open.get(key).copied().unwrap_or(0);
+        if total >= self.max_total || mine >= self.max_per_key {
+            return None;
+        }
+        open.insert(key.to_owned(), mine + 1);
+        Some(ConnectionSlot {
+            limiter: Arc::clone(self),
+            key: key.to_owned(),
+        })
+    }
+}
+
+pub struct ConnectionSlot {
+    limiter: Arc<ConnectionLimiter>,
+    key: String,
+}
+
+impl Drop for ConnectionSlot {
+    fn drop(&mut self) {
+        let mut open = self.limiter.open.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(n) = open.get_mut(&self.key) {
+            *n -= 1;
+            if *n == 0 {
+                open.remove(&self.key);
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn connection_slots_are_capped_per_key_and_in_total() {
+        let limiter = Arc::new(ConnectionLimiter::new(3, 2));
+        let a1 = limiter.try_acquire("a").unwrap();
+        let _a2 = limiter.try_acquire("a").unwrap();
+        assert!(limiter.try_acquire("a").is_none(), "per-key cap");
+        let _b1 = limiter.try_acquire("b").unwrap();
+        assert!(limiter.try_acquire("c").is_none(), "total cap");
+        drop(a1);
+        assert!(limiter.try_acquire("a").is_some(), "freed on drop");
+    }
 
     #[test]
     fn allows_max_then_blocks_until_the_window_passes() {

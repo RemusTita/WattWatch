@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 import { useApi, useAuthedQuery } from './auth';
 import { carbonCurrentSchema, carbonTodaySchema } from './schemas';
 import type { PillTone } from '@/components/ui';

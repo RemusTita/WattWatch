@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Configuration from `config.toml` plus `WATTWATCH__*` environment variables.
 //! Uses the `config` crate: <https://docs.rs/config>.
 

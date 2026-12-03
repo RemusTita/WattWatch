@@ -1,5 +1,4 @@
 #!/bin/sh
-# AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 # Container start-up: create the admin account if it is missing, seed the demo
 # history on the first start, then run the server.
 set -eu

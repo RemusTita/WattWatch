@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Signed-in area: one live WebSocket for every screen, and tabs with the
 // custom tab bar. Detail screens are tab routes too, so the bar stays
 // visible on them as in the design.

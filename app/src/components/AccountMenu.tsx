@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // The account menu that drops down from the avatar button (design: "Account menu").
 import { type Href, useRouter } from 'expo-router';
 import { Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';

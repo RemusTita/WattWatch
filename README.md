@@ -1,5 +1,3 @@
-<!-- AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student -->
-
 # WattWatch
 
 A home energy monitor. A Rust backend reads power and room readings (from a

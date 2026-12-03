@@ -1,15 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
-//! The acquisition task: the event-driven core. It reads the data source on a
-//! fixed tick, independently of any HTTP request, and publishes each reading
-//! to two channels:
-//!
-//! - a `watch` channel holding the latest reading (for `GET /live`), and
-//! - a `broadcast` channel carrying every reading as an event (for storage,
-//!   the alert engine and the WebSocket fan-out).
-//!
-//! Commands (switching the scenario) arrive on an `mpsc` channel, so the
-//! source is only ever touched by this task.
-
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -162,6 +150,7 @@ mod tests {
             factory(),
         );
         let mut rx = acq.subscribe();
+
         let first = rx.recv().await.unwrap();
         let second = rx.recv().await.unwrap();
         assert_eq!(first.power.active_w, 500.0);

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // WebSocket client for the live stream (/api/v1/ws). Sends the
 // token as the first message, validates every message with zod, keeps the
 // connection alive with JSON pings and reconnects with exponential backoff.

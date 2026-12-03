@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! The active tariff: Octopus rates (refreshed every 6 hours and cached in
 //! SQLite) or manual rates from the settings. Startup never waits for the
 //! network: it loads the cache, and a background task refreshes it. When the

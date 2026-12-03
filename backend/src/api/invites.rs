@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Admin invite codes: create (plaintext shown once), list open, revoke.
 
 use axum::Json;

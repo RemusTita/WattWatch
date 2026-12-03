@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Opens the database with WAL journaling and foreign keys on, then runs the
 //! embedded migrations from `backend/migrations`.
 //! See <https://docs.rs/sqlx/latest/sqlx/sqlite/struct.SqliteConnectOptions.html>.

@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Alerts (design: "Alerts"): the active alert with Acknowledge, earlier
 // alerts and a link to the rules.
 import { useMutation } from '@tanstack/react-query';

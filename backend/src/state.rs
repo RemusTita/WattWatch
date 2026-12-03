@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! Shared application state handed to every request handler.
 
 use std::sync::Arc;
@@ -9,7 +8,7 @@ use tokio::sync::watch;
 
 use crate::acquisition::Acquisition;
 use crate::alerts::AlertEngine;
-use crate::auth::rate_limit::RateLimiter;
+use crate::auth::rate_limit::{ConnectionLimiter, RateLimiter};
 use crate::carbon::CarbonService;
 use crate::config::Config;
 use crate::energy::{self, TodayEnergy};
@@ -23,8 +22,15 @@ pub struct AppState {
     pub acquisition: Acquisition,
     pub today: watch::Receiver<TodayEnergy>,
     pub db: Db,
-    /// Sign-in attempts: 5 per minute per IP and username.
+    /// Sign-in attempts: 5 per minute per IP and username. Also used for
+    /// password changes and account deletion (keyed by user id).
     pub login_limiter: Arc<RateLimiter>,
+    /// Sign-in attempts per IP whatever the username, so one address cannot
+    /// try many usernames: 20 per minute.
+    pub login_ip_limiter: Arc<RateLimiter>,
+    /// Sign-in attempts per username from all addresses together, so
+    /// guesses spread over many IPs are capped too: 10 per minute.
+    pub login_account_limiter: Arc<RateLimiter>,
     /// Registration and code checks: 5 per minute per IP.
     pub register_limiter: Arc<RateLimiter>,
     /// Manual "Refresh" of external data: twice a minute in total.
@@ -32,6 +38,8 @@ pub struct AppState {
     pub tariff: Arc<TariffService>,
     pub carbon: Arc<CarbonService>,
     pub alerts: AlertEngine,
+    /// Caps open WebSocket connections, in total and per IP.
+    pub ws_slots: Arc<ConnectionLimiter>,
 }
 
 impl AppState {
@@ -92,11 +100,17 @@ impl AppState {
             today,
             db,
             login_limiter: Arc::new(RateLimiter::new(5, Duration::from_secs(60))),
+            login_ip_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
+            login_account_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(60))),
             register_limiter: Arc::new(RateLimiter::new(5, Duration::from_secs(60))),
             refresh_limiter: Arc::new(RateLimiter::new(2, Duration::from_secs(60))),
             tariff,
             carbon,
             alerts,
+            ws_slots: Arc::new(ConnectionLimiter::new(
+                crate::api::ws::MAX_CONNECTIONS,
+                crate::api::ws::MAX_CONNECTIONS_PER_IP,
+            )),
         }
     }
 }

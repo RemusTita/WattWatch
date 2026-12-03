@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 //! `WS /api/v1/ws`: the live stream (section 4.3).
 //!
 //! The first client message must be `{"type":"auth","token":"..."}` within
@@ -17,8 +16,12 @@ use axum::response::Response;
 use serde::{Deserialize, Serialize};
 use tokio::time::{Instant, MissedTickBehavior, interval_at, timeout};
 
+use axum::http::StatusCode;
+
+use super::ClientIp;
 use super::live::current_snapshot;
 use crate::auth::{self, AuthUser, Role};
+use crate::error::AppError;
 use crate::state::AppState;
 
 /// Close code for a missing or invalid token (private range 4000-4999).
@@ -49,9 +52,36 @@ enum ServerMessage<'a> {
     Pong,
 }
 
-/// `GET /api/v1/ws` upgrade.
-pub async fn ws(ws: WebSocketUpgrade, State(state): State<AppState>) -> Response {
-    ws.on_upgrade(move |socket| session(socket, state))
+/// Client messages are tiny (`auth` with a 43-character token, `ping`), so
+/// anything bigger is refused. axum's default would accept 64 MiB from a
+/// client that has not signed in yet.
+pub const MAX_CLIENT_MESSAGE: usize = 4 * 1024;
+/// Open connections allowed at once, in total and from one IP address.
+pub const MAX_CONNECTIONS: usize = 64;
+pub const MAX_CONNECTIONS_PER_IP: usize = 8;
+
+/// `GET /api/v1/ws` upgrade. Refused with `503` when the IP or the server
+/// already has its maximum of open connections.
+pub async fn ws(
+    ws: WebSocketUpgrade,
+    State(state): State<AppState>,
+    ClientIp(ip): ClientIp,
+) -> Result<Response, AppError> {
+    let slot = state.ws_slots.try_acquire(&ip).ok_or_else(|| {
+        AppError::new(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "too_many_connections",
+            "Too many live connections, try again later",
+        )
+    })?;
+    Ok(ws
+        .max_message_size(MAX_CLIENT_MESSAGE)
+        .max_frame_size(MAX_CLIENT_MESSAGE)
+        .on_upgrade(move |socket| async move {
+            // Held for the life of the connection.
+            let _slot = slot;
+            session(socket, state).await;
+        }))
 }
 
 async fn close(mut socket: WebSocket, code: u16, reason: &'static str) {

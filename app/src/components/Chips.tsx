@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // A wrapping set of selectable chips (one choice), for longer option lists.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 

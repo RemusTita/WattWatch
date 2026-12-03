@@ -1,5 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
-//! Data sources. Everything downstream of the acquisition task only sees
 //! [`DataSource`], so the fake JSON replay and the real Raspberry Pi hardware
 //! are interchangeable (section 11 of the plan).
 

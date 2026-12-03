@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Screen header: optional back button, title and subtitle on the left; the
 // alert bell and the avatar (account menu) on the right.
 import { type Href, useRouter } from 'expo-router';

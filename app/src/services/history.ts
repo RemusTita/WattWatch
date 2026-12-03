@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // History queries and small helpers for charts.
 import { useApi, useAuthedQuery } from './auth';
 import { type HistoryPoint, historySchema } from './schemas';

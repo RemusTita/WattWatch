@@ -1,4 +1,3 @@
-// AI-assisted (Claude Code, Claude Opus 5.5), to be reviewed and modified by the student
 // Design tokens taken from the WattWatch design preview (dark theme, IBM Plex).
 
 export const colors = {
